@@ -1,0 +1,47 @@
+﻿@using LogicaNegocio;
+@model List<Pasaje>
+@{
+    ViewData["Title"] = "Ver Pasajes";
+}
+
+<h2>Ver Pasajes</h2>
+
+<p class="alert-success">@TempData["Mensaje"]</p>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Número de vuelo</th>
+                <th>Ruta</th>
+                <th>Fecha</th>
+                <th>Tipo Equipaje</th>
+                <th>Precio</th>
+                @if (Context.Session.GetString("rol") == "Admin")
+                {
+                    <th>Email Cliente</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Pasaje pasaje in Model)
+            {
+                <tr>
+                    <td>@pasaje.Vuelo.NumeroVuelo</td>
+                    <td>@pasaje.Vuelo.Ruta</td>
+                    <td>@pasaje.Fecha.ToString("dd/MM/yyyy")</td>
+                    <td>@pasaje.Equipaje</td>
+                    <td>$ @pasaje.Precio</td>
+                    @if (Context.Session.GetString("rol") == "Admin")
+                    {
+                        <td> @pasaje.Pasajero.Correo</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+
+@ViewBag.Mensaje
